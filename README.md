@@ -2,6 +2,8 @@
 
 [![check](https://github.com/ApplePiesFromScratch/physics/actions/workflows/check.yml/badge.svg)](https://github.com/ApplePiesFromScratch/physics/actions/workflows/check.yml)
 
+By James Pugmire. Formalised in Lean, Python and C with Claude (Anthropic) under his direction; see [Authorship](https://github.com/ApplePiesFromScratch/framework/blob/main/AUTHORSHIP.md).
+
 Physics built on James Pugmire's framework: whole numbers and exact fractions, readings and rates, no independent
 variable, and θ where a question has nothing to land on. Each part keeps its own README, ledger and checks.
 
@@ -28,5 +30,14 @@ Related repositories:
 - **PL-LEAN:** the calculus and backpropagation proved in Lean with no axioms;
 - **chip:** the method on microcontrollers;
 - **rigor:** the instruments for testing claims.
+
+## Authorship
+
+The model is James Pugmire's: Propagation Logic (V, G, θ and the operator P/G→Q), the rate calculus with no
+independent variable, de-reification, the error mechanics, relational mechanics and the useful pattern, and the
+pedagogy. He built the logic and the calculus first, as an independent researcher. The formalisation in Lean, Python
+and C was produced with Claude (Anthropic), working as the implementation tool under his direction: he set the rules,
+predicted where errors would enter, and caught the reifications the model kept reintroducing. The planted faults,
+sealed kill lines and audits here are his method for catching them. Full statement: [AUTHORSHIP.md](https://github.com/ApplePiesFromScratch/framework/blob/main/AUTHORSHIP.md).
 
 MIT (see LICENSE). Each folder keeps the licence it came with.
