@@ -1,0 +1,12 @@
+# Runs check.sh on every push: each part's own check against its recorded verdict (a recorded FAIL stays recorded),
+# then a planted wrong expectation that must fail. The relational-mechanics book check takes about 10 minutes.
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run check.sh
+        run: sh check.sh

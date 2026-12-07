@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 720" font-family="Helvetica, Arial, sans-serif">
+<rect width="980" height="720" fill="#ffffff"/>
+<text x="40" y="40" font-size="20" font-weight="600" fill="#1f2328">Where two models of reality cross: every joint clash runs through a classical commitment</text>
+<text x="40" y="64" font-size="13" fill="#57606a">red: in a clash core of the joint model, grey: met and held, dashed box: snapped in all 5,040 orders</text>
+<line x1="280" y1="107" x2="400" y2="127" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="571" x2="400" y2="127" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="621" x2="400" y2="127" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="700" y1="137" x2="580" y2="127" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="107" x2="400" y2="209" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="157" x2="400" y2="209" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="700" y1="137" x2="580" y2="209" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="207" x2="400" y2="291" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="671" x2="400" y2="291" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="700" y1="237" x2="580" y2="291" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="257" x2="400" y2="373" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="700" y1="337" x2="580" y2="373" stroke="#8c959f" stroke-width="1" opacity="0.55"/>
+<line x1="280" y1="307" x2="400" y2="455" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="357" x2="400" y2="455" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="407" x2="400" y2="455" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="700" y1="437" x2="580" y2="455" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="280" y1="457" x2="400" y2="537" stroke="#8c959f" stroke-width="1" opacity="0.55"/>
+<line x1="280" y1="507" x2="400" y2="537" stroke="#8c959f" stroke-width="1" opacity="0.55"/>
+<line x1="700" y1="537" x2="580" y2="537" stroke="#8c959f" stroke-width="1" opacity="0.55"/>
+<line x1="280" y1="457" x2="400" y2="619" stroke="#cf222e" stroke-width="2.2" opacity="0.95"/>
+<line x1="700" y1="537" x2="580" y2="619" stroke="#8c959f" stroke-width="1" opacity="0.55"/>
+<rect x="400" y="110" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="132" font-size="13" text-anchor="middle" fill="#1f2328">Bell (CHSH)</text>
+<rect x="400" y="192" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="214" font-size="13" text-anchor="middle" fill="#1f2328">Peres-Mermin square</text>
+<rect x="400" y="274" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="296" font-size="13" text-anchor="middle" fill="#1f2328">Simultaneity</text>
+<rect x="400" y="356" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="378" font-size="13" text-anchor="middle" fill="#1f2328">Twins</text>
+<rect x="400" y="438" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="460" font-size="13" text-anchor="middle" fill="#1f2328">Ship of Theseus</text>
+<rect x="400" y="520" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="542" font-size="13" text-anchor="middle" fill="#1f2328">A collision</text>
+<rect x="400" y="602" width="180" height="34" rx="8" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490" y="624" font-size="13" text-anchor="middle" fill="#1f2328">An expanding universe</text>
+<rect x="40" y="90" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50" y="112" font-size="12.5" fill="#1f2328">R  Realism</text>
+<rect x="40" y="140" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="162" font-size="12.5" fill="#1f2328">NC  Noncontextuality</text>
+<rect x="40" y="190" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50" y="212" font-size="12.5" fill="#1f2328">G  Global now</text>
+<rect x="40" y="240" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50" y="262" font-size="12.5" fill="#1f2328">T  One elapsed time</text>
+<rect x="40" y="290" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50" y="312" font-size="12.5" fill="#1f2328">I  Intrinsic identity</text>
+<rect x="40" y="340" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="362" font-size="12.5" fill="#1f2328">M  Material criterion</text>
+<rect x="40" y="390" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="412" font-size="12.5" fill="#1f2328">FM  Form criterion</text>
+<rect x="40" y="440" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50" y="462" font-size="12.5" fill="#1f2328">E  Global energy conserved</text>
+<rect x="40" y="490" width="240" height="34" rx="8" fill="#fff8f0" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="512" font-size="12.5" fill="#1f2328">K  Momentum conserved</text>
+<rect x="700" y="120" width="240" height="34" rx="8" fill="#f0f6ff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="710" y="142" font-size="12.5" fill="#1f2328">RV  Values are readings at a cut</text>
+<rect x="700" y="220" width="240" height="34" rx="8" fill="#f0f6ff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="710" y="242" font-size="12.5" fill="#1f2328">RO  Order is relational</text>
+<rect x="700" y="320" width="240" height="34" rx="8" fill="#f0f6ff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="710" y="342" font-size="12.5" fill="#1f2328">TL  Time is latches along a path</text>
+<rect x="700" y="420" width="240" height="34" rx="8" fill="#f0f6ff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="710" y="442" font-size="12.5" fill="#1f2328">RI  Identity is a reading</text>
+<rect x="700" y="520" width="240" height="34" rx="8" fill="#f0f6ff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="710" y="542" font-size="12.5" fill="#1f2328">B  Books close</text>
+<rect x="40" y="554" width="240" height="34" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="576" font-size="12.5" fill="#1f2328">L  Locality</text>
+<rect x="40" y="604" width="240" height="34" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="626" font-size="12.5" fill="#1f2328">F  Free choice</text>
+<rect x="40" y="654" width="240" height="34" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.2"/>
+<text x="50" y="676" font-size="12.5" fill="#1f2328">P  Relativity principle</text>
+<text x="40" y="78" font-size="13" font-weight="600" fill="#9a6700">classical</text>
+<text x="700" y="108" font-size="13" font-weight="600" fill="#0969da">relational</text>
+<text x="40" y="546" font-size="13" font-weight="600" fill="#57606a">shared by both models</text>
+</svg>
