@@ -15,6 +15,6 @@
 - **Part VII sources.** Loftus and Palmer (1974), Tversky and Kahneman (1981), Huber, Payne and Puto (1982), the World
   Inequality Database, Tom Murphy's *Do the Math*, Maynard Smith's hawk and dove, TTL logic thresholds. The Daodejing
   (chapters 1, 2, 48, 71, 77) and the Analects (13.3) are quoted in their received classical Chinese text.
-- **The formalisation.** Written with Claude (Anthropic) as the implementation tool, under James's direction and his
-  rules: no independent variable, whole numbers, every claim run, every check planted. He caught the reifications the
-  model kept reintroducing.
+- **The formalisation.** Written with Claude (Anthropic) as a research peer, under James's rules: no independent
+  variable, whole numbers, every claim run, every check planted. He caught the reifications Claude's defaults kept
+  reintroducing.
