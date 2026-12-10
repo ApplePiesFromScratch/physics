@@ -50,8 +50,9 @@ push share 1/4: front at place 90 after 60 latches
 push share 1/2: front at place 103 after 60 latches
 ```
 
-Doubling the push share multiplies the pace by about 1.4 each time. That is the same shape as sound's speed against a
-medium's stiffness, which goes as its square root, and nobody put that in. It is a reading, and the push share is a
+Doubling the push share multiplies the pace by about 1.4 each time: the pace rises as about the square root of the push
+share. Sound's speed rises as the square root of a medium's stiffness. The exponents agree, and nobody put that in; the
+primitives differ, and the tube is not a model of sound. It is a reading, and the push share is a
 STIPULATED choice, so a pace is only a result with its push named.
 
 > **WHY DOES THIS WORK?** A puff crowds its place, the faces round it push outward, the neighbours gain momentum and

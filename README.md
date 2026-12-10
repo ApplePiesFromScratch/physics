@@ -10,7 +10,7 @@ variable, and θ where a question has nothing to land on. Each part keeps its ow
 | Folder | What |
 |---|---|
 | `relational-mechanics/` | the book: 33 units, 134 claims, in eight parts. Change as transfer, carry, turning, pattern, network, field, sharing, evidence and fluid. Parts VI–VIII are the bias vector matrix. |
-| `twoways/` | one finite quantum walk, exact in V, read in Schrödinger's order and in the path integral's order, then put on the PL engine. Equal outputs; the primitives coincide only while no two paths share a boundary slot; both continuum completions breach θ. |
+| `twoways/` | one finite quantum walk, exact in V, read in Schrödinger's order and in the path integral's order, then put on the PL engine. Equal outputs from two types: a state with its generator, and configurations between boundaries. Paths' own shares match the state readings only while no two paths share a boundary slot; both continuum completions breach θ. |
 | `bias-matrix/` | the bias matrix rebuilt on the PL kernel (`pl/PROCESS.py` copied unchanged): classical vs relational, six domains including the Daodejing in classical Chinese, and the self-loop priced on the kernel's ledger. |
 
 ## Checking
@@ -27,7 +27,7 @@ recorded verdict; a planted wrong expectation must fail the harness.
 
 Related repositories:
 - **framework:** the kernel and the carrier library;
-- **PL-LEAN:** the calculus and backpropagation proved in Lean with no axioms;
+- **PL-LEAN:** the calculus and its backward sweep proved in Lean with no axioms;
 - **chip:** the method on microcontrollers;
 - **rigor:** the instruments for testing claims.
 

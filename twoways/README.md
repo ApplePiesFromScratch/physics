@@ -36,7 +36,7 @@ python3 walk.py; python3 clash.py; python3 tools/check.py     # verdict PASS, 4 
 | Books: the slot totals are 25ⁿ in the state reading and also in the paths-read-alone reading (Σ\|a\|²) | FORCED | both hold |
 | Per slot, the two readings differ: Σ\|a\|² / \|Σa\|² runs from 137/4410 to about 616×, at 20 of 24 slots (n = 12) | FORCED | holds |
 | Some slot that paths reach has amplitude exactly 0 | sealed, then **failed** | not for any non-degenerate rational coin with c ≤ 25 and n ≤ 12 |
-| The two primitives coincide (each path ends in its own slot), and paths' own shares equal the state reading | FORCED | exactly for n ≤ 2; fails from n = 3, the first step where two paths share a boundary slot |
+| Paths' own shares equal the state reading (each path ends in its own slot); the primitives stay two types, a state and a configuration between boundaries | FORCED | exactly for n ≤ 2; fails from n = 3, the first step where two paths share a boundary slot |
 
 **On the engine, at both starting-load cuts.** Meta bill 75/4; nothing decoheres.
 
@@ -58,8 +58,8 @@ Every core has a single member.
 1. **Opposite orders of primacy do not contradict each other.** State-primary-with-a-rule and configuration-primary
    both carry everywhere. No core holds both.
 2. **The contradiction is the asserted equivalence.** EQ and PROB are each refuted by the structure alone.
-   - Both hold exactly while no two paths share a boundary.
-   - Both break at the first shared boundary, the same step where interference begins.
+   - Their outputs agree exactly while no two paths share a boundary. The agreement never made the primitives one.
+   - The outputs part at the first shared boundary, the same step where interference begins.
    - The similar outputs (identical totals) are what make the identification look safe.
 3. **The multiplication is in a different place.**
    - The path reading squares after summing; PROB squares before summing.

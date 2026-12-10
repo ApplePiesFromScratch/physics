@@ -34,7 +34,7 @@ def exact():
         st = {k: v for k, v in state_evolve(Cn, n)[-1].items() if v != Z}
         ps = {k: v for k, v in path_sum(Cn, n).items() if v != Z}
         return st == ps and sum(norm(a) for a in st.values()) == 25 ** n
-    def same_primitive1(s):          # the primitive objects coincide: each path ends in its own slot (one-to-one)
+    def same_primitive1(s):          # outputs match one-to-one: each path ends in its own slot (the primitives stay two types)
         ends = [(e, c) for e, c, w, f in __import__("walk").paths(COINS[s[0]], s[1]) if w != Z]
         return len(ends) == len(set(ends))
     family = lambda: iter([RUNS])     # a universal commitment meets the whole family at once

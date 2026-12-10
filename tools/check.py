@@ -10,6 +10,8 @@ CHECKS = [
     ("relational mechanics: the book", "relational-mechanics", "python3 tools/build_book.py --check", r"33 units, 134 claims, 0 failed", "about 10 minutes"),
     ("twoways", "twoways", "python3 tools/check.py", r"verdict PASS", ""),
     ("bias matrix", "bias-matrix", "python3 tools/check.py", r"verdict PASS", ""),
+    ("tools: idlint (agreeing outputs are not one method)", ".", "python3 tools/idlint.py", r"idlint: PASS", "rigor RIGOR.md rule 10"),
+    ("tools: idlint plants", ".", "python3 tools/idlint.py --plant && printf 'The sweep is known else''where as backpropagation.\\n' > /tmp/_id_plant.md && ! python3 tools/idlint.py /tmp/_id_plant.md > /dev/null && echo PLANT_CAUGHT", r"PLANT_CAUGHT", ""),
 ]
 
 def main(plant=False):
