@@ -12,6 +12,8 @@ CHECKS = [
     ("bias matrix", "bias-matrix", "python3 tools/check.py", r"verdict PASS", ""),
     ("tools: idlint (agreeing outputs are not one method)", ".", "python3 tools/idlint.py", r"idlint: PASS", "rigor RIGOR.md rule 10"),
     ("tools: idlint plants", ".", "python3 tools/idlint.py --plant && printf 'The sweep is known else''where as backpropagation.\\n' > /tmp/_id_plant.md && ! python3 tools/idlint.py /tmp/_id_plant.md > /dev/null && echo PLANT_CAUGHT", r"PLANT_CAUGHT", ""),
+    ("tools: idlint pinned to its recorded version", ".", "python3 tools/idlint_pin.py && python3 tools/idlint_pin.py --plant", r"idlint pin plant \(an unrecorded edit\): caught", "rigor RIGOR.md rule 11"),
+    ("tools: shlint (checks a set -e gate cannot see)", ".", "python3 tools/shlint.py && python3 tools/shlint.py --plant", r"shlint plants: 5 of 5 flagged; safe lines: 8 of 8 pass", "rigor RIGOR.md rule 3"),
 ]
 
 def main(plant=False):
