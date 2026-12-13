@@ -1,0 +1,29 @@
+readings (shares of the total weight; key (detector, marker))
+  balanced   S1  U {10:1}
+                 C_m {10:1}   MW_n {10:1}
+  balanced   S2  U {00:1/4, 01:1/4, 10:1/4, 11:1/4}
+                 C_m {00:1/4, 01:1/4, 10:1/4, 11:1/4}   MW_n {00:1/4, 01:1/4, 10:1/4, 11:1/4}
+  balanced   S3  U {00:1/4, 01:1/4, 10:1/4, 11:1/4}
+                 C_m {00:1/4, 01:1/4, 10:1/4, 11:1/4}   MW_n {00:1/4, 01:1/4, 10:1/4, 11:1/4}
+  unbalanced S1  U {00:49/625, 10:576/625}
+                 C_m {00:49/625, 10:576/625}   MW_n {00:1/2, 10:1/2}
+  unbalanced S2  U {00:81/625, 01:256/625, 10:144/625, 11:144/625}
+                 C_m {00:81/625, 01:256/625, 10:144/625, 11:144/625}   MW_n {00:1/4, 01:1/4, 10:1/4, 11:1/4}
+  unbalanced S3  U {00:337/1250, 01:337/1250, 10:144/625, 11:144/625}
+                 C_m {00:337/1250, 01:337/1250, 10:144/625, 11:144/625}   MW_n {00:1/4, 01:1/4, 10:1/4, 11:1/4}
+
+scaffolding census: does the object move a reading when replaced by its relational content?
+  Copenhagen   observer collapsing at the detectors         [users' placement]  moves nothing
+  Copenhagen   observer collapsing at an erasable marker    [not where users place it]  moves nothing
+  Many Worlds  worlds, weighted                             [users' placement]  moves nothing
+  Many Worlds  worlds, counted                              [not where users place it]  moves S1/unbalanced, S2/unbalanced, S3/unbalanced
+  Rovelli      facts relative to the marker                 [users' placement]  moves nothing
+
+  O1: KILLED  (True, True, False)
+  O2: held  True
+  O3: KILLED  (True, False)
+  O4: held  (True, True)
+  O5: held  True
+  O6: KILLED  (True, False)
+  plant (squares before summing) against O1: caught  (False, True, False)
+FAIL
