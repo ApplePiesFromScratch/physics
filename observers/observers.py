@@ -7,6 +7,7 @@ A state is a table {(path, marker): amplitude}. Steps:
   split(coin)   the photon's path through a splitter
   record        the marker flips when the path is 1 (marker ← marker xor path)
   erase         the marker through the balanced splitter (its which-path reading is no longer readable)
+  phase(k)      arm 1's amplitude multiplied by i^k (round 2; k in 0..3, exact)
 Readings: the weight at each (detector, marker reading), read once at the end.
 
 Interpretations (each named object is listed with the step that uses it):
@@ -48,19 +49,29 @@ def erase(st):
 
 SETUPS = {"S1": [], "S2": ["record"], "S3": ["record", "erase"]}
 
-def steps(setup, coin):
-    """the run: split, (record), split, (erase)"""
+PHASES = (0, 1, 2, 3)
+
+def steps(setup, coin, k=None):
+    """the run: split, (record), (phase), split, (erase); k None is round 1, with no phase step"""
     s = [("split", coin)]
     if "record" in SETUPS[setup]:
         s.append(("record", None))
+    if k is not None:
+        s.append(("phase", k))
     s.append(("split", coin))
     if "erase" in SETUPS[setup]:
         s.append(("erase", None))
     return s
 
+def phase(st, k):
+    f = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
+    return {(p, m): (gmul(f, a) if p == 1 else a) for (p, m), a in st.items()}
+
 def apply(st, step):
-    k, coin = step
-    return split(st, coin) if k == "split" else record(st) if k == "record" else erase(st)
+    kind, arg = step
+    if kind == "phase":
+        return phase(st, arg)
+    return split(st, arg) if kind == "split" else record(st) if kind == "record" else erase(st)
 
 START = {(0, 0): (1, 0)}
 
@@ -70,18 +81,18 @@ def weights(st):
         w[k] = w.get(k, 0) + norm(a)
     return {k: v for k, v in w.items() if v}
 
-def U(setup, coin, plant=False):
+def U(setup, coin, plant=False, k=None):
     st = START
-    for s in steps(setup, coin):
+    for s in steps(setup, coin, k):
         st = apply(st, s)
     if plant:                                   # the PROB error: each path's weight added, squared before summing
-        return prob_paths(setup, coin)
+        return prob_paths(setup, coin, k)
     return weights(st)
 
-def prob_paths(setup, coin):
+def prob_paths(setup, coin, k=None):
     """each path through the run carried alone and its |a|² added: squaring before summing"""
     paths = [(START, 1)]
-    for s in steps(setup, coin):
+    for s in steps(setup, coin, k):
         nxt = []
         for st, _ in paths:
             for k, a in apply(st, s).items():
@@ -94,14 +105,14 @@ def prob_paths(setup, coin):
             w[k] = w.get(k, 0) + norm(a)
     return {k: v for k, v in w.items() if v}
 
-def C_d(setup, coin):
+def C_d(setup, coin, k=None):
     """observer at the detectors: the collapse is the final reading, which is U's reading"""
-    return U(setup, coin)
+    return U(setup, coin, k=k)
 
-def C_m(setup, coin):
+def C_m(setup, coin, k=None):
     """observer at the marker: at `record`, one branch per marker reading, each carried on alone"""
     branches = [START]
-    for s in steps(setup, coin):
+    for s in steps(setup, coin, k):
         nxt = []
         for st in branches:
             st = apply(st, s)
@@ -119,20 +130,20 @@ def C_m(setup, coin):
             w[k] = w.get(k, 0) + v
     return w
 
-def MW_n(setup, coin):
+def MW_n(setup, coin, k=None):
     """worlds counted: each nonzero component at the end is one world"""
     st = START
-    for s in steps(setup, coin):
+    for s in steps(setup, coin, k):
         st = apply(st, s)
-    return {k: 1 for k, a in st.items() if a != Z}
+    return {key: 1 for key, a in st.items() if a != Z}
 
-def MW_w(setup, coin):
+def MW_w(setup, coin, k=None):
     """worlds weighted by |a|²: the weight is the amplitude's relation, not the world's count"""
-    return U(setup, coin)
+    return U(setup, coin, k=k)
 
-def RQM(setup, coin):
+def RQM(setup, coin, k=None):
     """relative to the marker: U's reading conditioned on each marker reading, as shares"""
-    w = U(setup, coin)
+    w = U(setup, coin, k=k)
     out = {}
     for m in (0, 1):
         tot = sum(v for k, v in w.items() if k[1] == m)
@@ -193,7 +204,8 @@ OBJECTS = [
     ("Copenhagen", "observer collapsing at an erasable marker", False, C_m, U),
     ("Many Worlds", "worlds, weighted", True, MW_w, U),
     ("Many Worlds", "worlds, counted", False, MW_n, U),
-    ("Rovelli", "facts relative to the marker", True, lambda s, c: RQM(s, c), lambda s, c: conditioned(U(s, c))),
+    ("Rovelli", "facts relative to the marker", True, lambda s, c, k=None: RQM(s, c, k=k),
+     lambda s, c, k=None: conditioned(U(s, c, k=k))),
 ]
 
 def census():
@@ -209,6 +221,72 @@ def O6():
     at_users = all(not moved for _, _, users, moved in rows if users)
     elsewhere_wrong = all(moved for _, _, users, moved in rows if not users)
     return at_users, elsewhere_wrong
+
+# --- round 2: every reading over the four phase settings --------------------------------------------------------
+
+def cshare0(w, m):
+    c = conditioned(w)
+    return c.get((0, m))
+
+def O1b(plant=False):
+    s1 = [shares(U("S1", B, plant, k)).get((0, 0), 0) for k in PHASES]
+    a = len(set(s1)) > 1 and 0 in s1
+    b = all(v == F(1, 2) for k in PHASES for v in conditioned(U("S2", B, plant, k)).values())
+    c = True
+    for m in (0, 1):
+        vals = [cshare0(U("S3", B, plant, k), m) for k in PHASES]
+        c = c and len(set(vals)) > 1 and 0 in vals
+    d = all(detectors(U("S3", B, plant, k)) == (F(1, 2), F(1, 2)) for k in PHASES)
+    return a, b, c and d
+
+def every_k(f, g, read=shares):
+    return all(read(f(s, c, k=k)) == read(g(s, c, k=k)) for s in SETUPS for c in COINS.values() for k in PHASES)
+
+def O3b():
+    same12 = all(shares(C_m(s, c, k=k)) == shares(U(s, c, k=k)) for s in ("S1", "S2") for c in COINS.values()
+                 for k in PHASES)
+    flat = all(v == F(1, 2) for k in PHASES for v in conditioned(C_m("S3", B, k=k)).values())
+    differs = any(shares(C_m("S3", B, k=k)) != shares(U("S3", B, k=k)) for k in PHASES)
+    return same12, flat and differs
+
+def census2():
+    rows = []
+    for interp, obj, users, f, g in OBJECTS:
+        read = (lambda x: x) if interp == "Rovelli" else shares
+        moved = sorted({(s, n) for s in SETUPS for n, c in COINS.items() for k in PHASES
+                        if read(f(s, c, k=k)) != read(g(s, c, k=k))})
+        rows.append((interp, obj, users, moved))
+    return rows
+
+def O6b():
+    rows = census2()
+    return (all(not mv for _, _, u, mv in rows if u), all(mv for _, _, u, mv in rows if not u))
+
+def round2():
+    print("round 2: conditioned share of detector 0, by marker reading, at k = 0..3 (balanced splitter)")
+    for s in SETUPS:
+        for name, f in (("U", U), ("C_m", C_m)):
+            row = [[conditioned(f(s, B, k=k)).get((0, m)) for k in PHASES] for m in (0, 1)]
+            print(f"  {s} {name:4s} marker 0: {[str(v) if v is not None else '-' for v in row[0]]}"
+                  f"   marker 1: {[str(v) if v is not None else '-' for v in row[1]]}")
+    print("\nscaffolding census over all four settings")
+    for interp, obj, users, moved in census2():
+        tag = "users' placement" if users else "not where users place it"
+        print(f"  {interp:12s} {obj:44s} [{tag}]  " + ("moves nothing" if not moved else
+              "moves " + ", ".join(f"{s}/{n}" for s, n in moved)))
+    res = {"O1b": O1b(), "O2": every_k(C_d, U), "O3b": O3b(),
+           "O4": (every_k(MW_w, U), any(shares(MW_n(s, C, k=k)) != shares(U(s, C, k=k)) for s in SETUPS for k in PHASES)),
+           "O5": all(RQM(s, c, k=k) == conditioned(U(s, c, k=k)) for s in SETUPS for c in COINS.values() for k in PHASES),
+           "O6b": O6b()}
+    print()
+    for key, v in res.items():
+        ok = all(v) if isinstance(v, tuple) else v
+        print(f"  {key}: {'held' if ok else 'KILLED'}  {v}")
+    p = O1b(plant=True)
+    print(f"  plant (squares before summing) against O1b: {'caught' if not all(p) else 'MISSED'}  {p}")
+    good = all(all(v) if isinstance(v, tuple) else v for v in res.values()) and not all(p)
+    print("ALL PASS" if good else "FAIL")
+    return 0 if good else 1
 
 def main():
     print("readings (shares of the total weight; key (detector, marker))")
@@ -236,4 +314,4 @@ def fmt(d):
     return "{" + ", ".join(f"{k[0]}{k[1]}:{v}" for k, v in sorted(d.items())) + "}"
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main() if sys.argv[1:] == ["--round1"] else round2())

@@ -11,6 +11,7 @@ variable, and θ where a question has nothing to land on. Each part keeps its ow
 |---|---|
 | `relational-mechanics/` | the book: 33 units, 134 claims, in eight parts. Change as transfer, carry, turning, pattern, network, field, sharing, evidence and fluid. Parts VI–VIII are the bias vector matrix. |
 | `twoways/` | one finite quantum walk, exact in V, read in Schrödinger's order and in the path integral's order, then put on the PL engine. Equal outputs from two types: a state with its generator, and configurations between boundaries. Paths' own shares match the state readings only while no two paths share a boundary slot; both continuum completions breach θ. |
+| `observers/` | one interferometer with a which-path record and an eraser, exact, read by Copenhagen, Many Worlds and Rovelli. Each named object is replaced by its relational content: at the placements their users make, none moves a reading; where one does (a collapse at an erasable marker, worlds counted), the reading is wrong. |
 | `bias-matrix/` | the bias matrix rebuilt on the PL kernel (`pl/PROCESS.py` copied unchanged): classical vs relational, six domains including the Daodejing in classical Chinese, and the self-loop priced on the kernel's ledger. |
 
 ## Checking
@@ -23,6 +24,7 @@ recorded verdict; a planted wrong expectation must fail the harness.
 | `relational-mechanics/tools/check.py` | 14 of 14 hold |
 | `relational-mechanics/tools/build_book.py --check` | 33 units, 134 claims, 0 failed |
 | `twoways/tools/check.py` | PASS |
+| `observers/observers.py` | ALL PASS (round 2; round 1 killed by its own design, recorded) |
 | `bias-matrix/tools/check.py` | PASS |
 
 Related repositories:

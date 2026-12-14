@@ -1,0 +1,23 @@
+round 2: conditioned share of detector 0, by marker reading, at k = 0..3 (balanced splitter)
+  S1 U    marker 0: ['0', '1/2', '1', '1/2']   marker 1: ['-', '-', '-', '-']
+  S1 C_m  marker 0: ['0', '1/2', '1', '1/2']   marker 1: ['-', '-', '-', '-']
+  S2 U    marker 0: ['1/2', '1/2', '1/2', '1/2']   marker 1: ['1/2', '1/2', '1/2', '1/2']
+  S2 C_m  marker 0: ['1/2', '1/2', '1/2', '1/2']   marker 1: ['1/2', '1/2', '1/2', '1/2']
+  S3 U    marker 0: ['1/2', '1', '1/2', '0']   marker 1: ['1/2', '0', '1/2', '1']
+  S3 C_m  marker 0: ['1/2', '1/2', '1/2', '1/2']   marker 1: ['1/2', '1/2', '1/2', '1/2']
+
+scaffolding census over all four settings
+  Copenhagen   observer collapsing at the detectors         [users' placement]  moves nothing
+  Copenhagen   observer collapsing at an erasable marker    [not where users place it]  moves S3/balanced, S3/unbalanced
+  Many Worlds  worlds, weighted                             [users' placement]  moves nothing
+  Many Worlds  worlds, counted                              [not where users place it]  moves S1/unbalanced, S2/unbalanced, S3/unbalanced
+  Rovelli      facts relative to the marker                 [users' placement]  moves nothing
+
+  O1b: held  (True, True, True)
+  O2: held  True
+  O3b: held  (True, True)
+  O4: held  (True, True)
+  O5: held  True
+  O6b: held  (True, True)
+  plant (squares before summing) against O1b: caught  (False, True, False)
+ALL PASS
